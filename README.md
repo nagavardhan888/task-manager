@@ -10,7 +10,7 @@ It allows users to create, view, and manage daily tasks.
 
 ##  How to Run Locally
 1. **Clone the repository:**
-   `git clone <your-repo-url>`
+   `git clone https://github.com/nagavardhan888/task-manager`
 
 2. **Install dependencies:**
    `npm install`
