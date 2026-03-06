@@ -1,5 +1,7 @@
 const express =  require('express');
 const app = express();
+const port = process.env.PORT || 3000;
+
 const mongoose = require('mongoose');
 const Task = require("./models/task");
 mongoose.connect("mongodb://localhost:27017/taskDB")
@@ -39,6 +41,6 @@ app.get('/incomplete',async (req,res)=>{
     await Task.findByIdAndUpdate(id, { completed: false });
     res.redirect("/");
 })
-app.listen(3000,()=>{
-  console.log('Server is running on port 3000');
-})
+app.listen(port, () => {
+    console.log(`Server is running on port ${port}`);
+});
