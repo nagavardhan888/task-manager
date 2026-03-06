@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+    <h1>Task Manager</h1>
+    <p>Add your tasks here</p>
+    <form action="/create" method="post">
+        <input type="text" name="task" placeholder="enter your task">
+        <button type="submit">Add Task</button>
+    </form>
+    <ul>
+        <% tasks.forEach(function(t){%>
+          <li> <%= t.task %>
+               <a class="delete" href="/delete?id=<%=t._id%>">Delete</a>
+            <% if(!t.completed){%> 
+                <a href="/complete?id=<%=t._id%>">complete</a>
+              <% }else{%>
+                 <a  class="completed" href="/incomplete?id=<%=t._id%>">completed</a>
+              <%}%>
+          </li>
+        <% }) %>
+  
+    </ul>
+</div>
+<div class="footer">
+     <p>total tasks = <%=  total %></p> 
+      <p>completed tasks = <%=  completed %></p>
+      <p>pending tasks = <%= pending %></p>
+</body>
+</html>
+
